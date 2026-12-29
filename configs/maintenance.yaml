@@ -1,0 +1,58 @@
+# Aturan sistem maintenance. Nilai bertanda USULAN perlu disepakati sebelum dipakai penuh.
+ps:
+  interval_hours: 250
+  # Tahap diambil dari kelipatan terbesar yang habis dibagi.
+  stages: [2000, 1000, 500, 250]
+  due_soon_hours: 50            # USULAN
+  part_ready_days_before: 2     # part siap sebelum PM. Sesuaikan dengan SOP
+
+hour_meter:
+  max_age_days: 7               # sesuaikan dengan SOP
+  max_hours_per_day: 24
+
+budget:
+  over_threshold: 0.10          # USULAN: 10% di atas budget kumulatif
+
+cost_range:
+  min_months: 6                 # di bawah 6 bulan rentangnya meleset saat uji mundur
+  runs: 10000
+
+rbi:
+  horizon_hours: 250            # peluang breakdown sampai PS berikutnya
+  min_breakdowns: 30            # USULAN
+  min_days: 180                 # USULAN
+  loss_per_hour: null           # Rp per jam berhenti. Isi setelah disetujui Operasional. Selama kosong, risiko ditulis dalam jam.
+
+oil:
+  max_days_to_lab: 14           # USULAN
+  resample_hours: 500           # sesuaikan dengan rekomendasi lab
+  # Batas caution dan critical untuk oli hydraulic. CONTOH, isi dari laporan lab.
+  # Komponen lain punya batas sendiri.
+  limits:
+    HYDRAULIC:
+      fe: [30, 60]
+      cu: [40, 80]
+      al: [10, 20]
+      pb: [5, 10]
+      si: [30, 60]
+      pq: [16, 26]
+      water: [0.1, 0.2]
+      tan: [0.8, 1.0]
+
+repeat_failure:
+  window_days: 180              # USULAN
+
+purchase_plan:
+  max_share_of_total: 0.20      # USULAN: satu item di atas 20% total perlu dicek satuannya
+
+pic:
+  hm_stale: Mekanik
+  hm_invalid: Planner
+  ps_due: Planner
+  ps_plan_gap: Planner
+  part_not_ready: Planner
+  oil_abnormal: Planner
+  oil_slow: Planner
+  repeat_failure: Foreman
+  over_budget: SPV
+  price_outlier: Planner

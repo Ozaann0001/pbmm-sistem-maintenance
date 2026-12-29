@@ -1,0 +1,58 @@
+# Nama kolom yang dikenali untuk tiap template. Tambahkan nama kolom export SAP PBMM di daftar alias,
+# tanpa mengubah kode. Huruf besar dan kecil dianggap sama.
+hour_meter:
+  required: [unit, day, hm]
+  aliases:
+    unit: [unit, kode unit, equipment, functional location]
+    day: [day, tanggal, date, measurement date]
+    hm: [hm, hour meter, counter reading, reading]
+    source: [source, sumber]
+breakdown:
+  required: [unit, started]
+  aliases:
+    unit: [unit, kode unit, equipment]
+    component: [component, komponen, bagian rusak]
+    started: [started, mulai, malfunction start]
+    ended: [ended, selesai, malfunction end]
+    cause: [cause, penyebab]
+maintenance_order:
+  required: [mo_no, unit, kind, created]
+  aliases:
+    mo_no: [mo_no, nomor mo, order]
+    unit: [unit, kode unit, equipment]
+    kind: [kind, tipe, order type]
+    component: [component, komponen]
+    failure_code: [failure_code, kode kerusakan, damage code]
+    created: [created, tanggal dibuat, created on]
+    planned: [planned, tanggal rencana, basic start date]
+    finished: [finished, tanggal selesai, actual finish date]
+  # PM01 dan PM02 adalah contoh. Isi dengan tipe order yang berlaku.
+  kind_map: {PM: PM, CM: CM, PM02: PM, PM01: CM}
+cost:
+  required: [unit, month, amount]
+  aliases:
+    unit: [unit, kode unit, equipment]
+    month: [month, bulan, period]
+    amount: [amount, nilai, actual cost]
+    category: [category, kategori, cost element]
+    mo_no: [mo_no, nomor mo, order]
+    corrosion: [corrosion, korosi]
+oil_sample:
+  required: [lab_no, unit, component, sampled, lab_status]
+  aliases:
+    lab_no: [lab_no, nomor lab, lab. number]
+    unit: [unit, kode unit, unit number]
+    component: [component, komponen]
+    sampled: [sampled, tanggal ambil, sampling date]
+    received: [received, tanggal terima, received date]
+    reported: [reported, tanggal laporan, report date]
+    hm: [hm, hours on unit]
+    lab_status: [lab_status, status]
+    fe: [fe, iron]
+    cu: [cu, copper]
+    al: [al, aluminium]
+    pb: [pb, lead]
+    si: [si, silicon]
+    pq: [pq, pq index]
+    water: [water, water content]
+    tan: [tan]

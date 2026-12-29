@@ -1,0 +1,50 @@
+name: pbmm-maintenance
+
+x-app: &app
+  build: .
+  restart: unless-stopped
+  environment: &env
+    DATABASE_URL: postgresql+psycopg://pbmm:${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}@db/pbmm
+    PBMM_API_KEYS: ${PBMM_API_KEYS:?isi PBMM_API_KEYS di .env}
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+  volumes:
+    - storage:/app/storage
+    - ${CONFIG_DIR:-./configs}:/app/configs:ro
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pbmm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: pbmm
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pbmm"]
+      interval: 5s
+      retries: 12
+
+  web:
+    <<: *app
+    ports:
+      # Hanya bisa dibuka dari server ini. Pasang reverse proxy HTTPS perusahaan di depannya.
+      - "127.0.0.1:8001:8000"
+
+  jobs:
+    <<: *app
+    healthcheck:
+      disable: true
+    depends_on:
+      web:
+        condition: service_healthy   # web yang membuat tabel, supaya keduanya tidak membuat bersamaan
+    # Setiap jam: hitung ulang alert.
+    command: ["pbmm", "jobs", "--every", "3600"]
+
+volumes:
+  db:
+  storage:

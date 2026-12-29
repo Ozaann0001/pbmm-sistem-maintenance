@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="Hour meter naik melewati batas PS 250, 500, 1.000, dan 2.000 jam. Satu PS yang belum direncanakan ditandai merah." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Hour meter naik melewati batas PS 250, 500, 1.000, dan 2.000 jam. Satu PS yang belum direncanakan ditandai merah.</title>
+<rect width="1200" height="500" rx="10" fill="#eef1f4"/>
+<text x="48" y="62" font-size="28" fill="#1b2733" font-weight="600" text-anchor="start">Hour meter menentukan jadwal PS, bukan kalender</text>
+<text x="48" y="94" font-size="18" fill="#55636f" font-weight="400" text-anchor="start">Setiap garis batas yang dilewati harus punya PS di rencana. Yang terlewat langsung menjadi alert.</text>
+<line x1="110" x2="1150" y1="361.4" y2="361.4" stroke="#d3dae0"/>
+<line x1="110" x2="1150" y1="332.9" y2="332.9" stroke="#d3dae0"/>
+<text x="100" y="338" font-size="15" fill="#55636f" font-weight="400" text-anchor="end">500</text>
+<line x1="110" x2="1150" y1="304.3" y2="304.3" stroke="#d3dae0"/>
+<line x1="110" x2="1150" y1="275.7" y2="275.7" stroke="#d3dae0"/>
+<text x="100" y="281" font-size="15" fill="#55636f" font-weight="400" text-anchor="end">1.000</text>
+<line x1="110" x2="1150" y1="247.1" y2="247.1" stroke="#d3dae0"/>
+<line x1="110" x2="1150" y1="218.6" y2="218.6" stroke="#d3dae0"/>
+<text x="100" y="224" font-size="15" fill="#55636f" font-weight="400" text-anchor="end">1.500</text>
+<line x1="110" x2="1150" y1="190.0" y2="190.0" stroke="#d3dae0"/>
+<line x1="110" x2="1150" y1="161.4" y2="161.4" stroke="#d3dae0"/>
+<text x="100" y="166" font-size="15" fill="#55636f" font-weight="400" text-anchor="end">2.000</text>
+<text x="100" y="395" font-size="15" fill="#55636f" font-weight="400" text-anchor="end">0 jam</text>
+<polyline points="110.0,390.0 126.6,387.1 141.6,384.3 156.1,381.4 170.3,378.6 184.2,375.7 197.9,372.9 211.4,370.0 224.8,367.1 238.1,364.3 251.3,361.4 264.4,358.6 277.4,355.7 290.4,352.9 303.2,350.0 316.0,347.1 328.8,344.3 341.5,341.4 354.1,338.6 366.7,335.7 379.2,332.9 391.7,330.0 404.2,327.1 416.6,324.3 429.0,321.4 441.3,318.6 453.6,315.7 465.9,312.9 478.1,310.0 490.3,307.1 502.5,304.3 514.7,301.4 526.8,298.6 538.9,295.7 551.0,292.9 563.0,290.0 575.1,287.1 587.1,284.3 599.0,281.4 611.0,278.6 622.9,275.7 634.9,272.9 646.8,270.0 658.6,267.1 670.5,264.3 682.3,261.4 694.1,258.6 705.9,255.7 717.7,252.9 729.5,250.0 741.2,247.1 753.0,244.3 764.7,241.4 776.4,238.6 788.1,235.7 799.7,232.9 811.4,230.0 823.0,227.1 834.7,224.3 846.3,221.4 857.9,218.6 869.5,215.7 881.0,212.9 892.6,210.0 904.1,207.1 915.7,204.3 927.2,201.4 938.7,198.6 950.2,195.7 961.7,192.9 973.2,190.0 984.6,187.1 996.1,184.3 1007.5,181.4 1018.9,178.6 1030.4,175.7 1041.8,172.9 1053.2,170.0 1064.6,167.1 1075.9,164.3 1087.3,161.4 1098.7,158.6 1110.0,155.7" fill="none" stroke="#1d5a96" stroke-width="4"/>
+<circle cx="251.3" cy="361.4" r="6" fill="#1d5a96"/><line x1="251.3" x2="251.3" y1="369.4" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="203.3" y="414" width="96" height="36" rx="3" fill="#dbe7f2"/><text x="251" y="438" font-size="16" fill="#1b2733" font-weight="600" text-anchor="middle">PS 250</text>
+<circle cx="379.2" cy="332.9" r="6" fill="#1d5a96"/><line x1="379.2" x2="379.2" y1="340.9" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="331.2" y="414" width="96" height="36" rx="3" fill="#a9c8e4"/><text x="379" y="438" font-size="16" fill="#1b2733" font-weight="600" text-anchor="middle">PS 500</text>
+<circle cx="502.5" cy="304.3" r="6" fill="#1d5a96"/><line x1="502.5" x2="502.5" y1="312.3" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="454.5" y="414" width="96" height="36" rx="3" fill="#dbe7f2"/><text x="503" y="438" font-size="16" fill="#1b2733" font-weight="600" text-anchor="middle">PS 250</text>
+<circle cx="622.9" cy="275.7" r="6" fill="#1d5a96"/><line x1="622.9" x2="622.9" y1="283.7" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="574.9" y="414" width="96" height="36" rx="3" fill="#4a86bd"/><text x="623" y="438" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">PS 1.000</text>
+<circle cx="741.2" cy="247.1" r="6" fill="#b3261e"/><line x1="741.2" x2="741.2" y1="255.1" y2="412" stroke="#b3261e" stroke-dasharray="3 4"/>
+<rect x="693.2" y="414" width="96" height="36" rx="3" fill="#fff" stroke="#b3261e" stroke-width="2" stroke-dasharray="5 4"/><text x="741" y="438" font-size="16" fill="#b3261e" font-weight="600" text-anchor="middle">PS 250</text>
+<circle cx="857.9" cy="218.6" r="6" fill="#1d5a96"/><line x1="857.9" x2="857.9" y1="226.6" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="809.9" y="414" width="96" height="36" rx="3" fill="#a9c8e4"/><text x="858" y="438" font-size="16" fill="#1b2733" font-weight="600" text-anchor="middle">PS 500</text>
+<circle cx="973.2" cy="190.0" r="6" fill="#1d5a96"/><line x1="973.2" x2="973.2" y1="198.0" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="925.2" y="414" width="96" height="36" rx="3" fill="#dbe7f2"/><text x="973" y="438" font-size="16" fill="#1b2733" font-weight="600" text-anchor="middle">PS 250</text>
+<circle cx="1087.3" cy="161.4" r="6" fill="#1d5a96"/><line x1="1087.3" x2="1087.3" y1="169.4" y2="412" stroke="#9fb0be" stroke-dasharray="3 4"/>
+<rect x="1039.3" y="414" width="96" height="36" rx="3" fill="#173f6b"/><text x="1087" y="438" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">PS 2.000</text>
+<text x="741" y="474" font-size="16" fill="#b3261e" font-weight="600" text-anchor="middle">Belum direncanakan</text>
+</svg>

@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.sql.gz
+*.tgz
+.pytest_cache/
+.ruff_cache/
+# Data perusahaan, foto, dan model tidak masuk git
+data/*
+!data/templates/
+storage/
+runs/
+datasets/
+models/
+*.db
+*.pt
+*.pth
+*.onnx
+*.joblib

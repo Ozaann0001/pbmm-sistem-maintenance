@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Sketsa halaman Jadwal PS. Satu baris satu unit, satu kotak satu PS, dan kotak merah putus-putus untuk PS yang belum direncanakan." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>Sketsa halaman Jadwal PS. Satu baris satu unit, satu kotak satu PS, dan kotak merah putus-putus untuk PS yang belum direncanakan.</title>
+<rect width="1200" height="560" rx="10" fill="#eef1f4"/>
+<rect width="230" height="560" rx="10" fill="#24364a"/><rect x="220" width="10" height="560" fill="#24364a"/>
+<text x="24" y="44" font-size="18" fill="#fff" font-weight="600" text-anchor="start">Sistem Maintenance</text>
+<text x="26" y="94" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">Pekerjaan</text>
+<rect x="14" y="110" width="202" height="36" rx="4" fill="#fff"/>
+<text x="26" y="134" font-size="16" fill="#1b2733" font-weight="600" text-anchor="start">Jadwal PS</text>
+<text x="26" y="174" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">Prioritas</text>
+<text x="26" y="214" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">Unit</text>
+<text x="26" y="254" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">Hour meter</text>
+<text x="26" y="294" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">Biaya</text>
+<text x="26" y="334" font-size="16" fill="#dbe4ec" font-weight="400" text-anchor="start">KPI</text>
+<text x="262" y="48" font-size="26" fill="#1b2733" font-weight="600" text-anchor="start">Jadwal PS</text>
+<rect x="262" y="68" width="26" height="18" fill="#dbe7f2"/>
+<text x="296" y="83" font-size="15" fill="#1b2733" font-weight="400" text-anchor="start">PS 250</text>
+<rect x="382" y="68" width="26" height="18" fill="#a9c8e4"/>
+<text x="416" y="83" font-size="15" fill="#1b2733" font-weight="400" text-anchor="start">PS 500</text>
+<rect x="502" y="68" width="26" height="18" fill="#4a86bd"/>
+<text x="536" y="83" font-size="15" fill="#1b2733" font-weight="400" text-anchor="start">PS 1.000</text>
+<rect x="622" y="68" width="26" height="18" fill="#173f6b"/>
+<text x="656" y="83" font-size="15" fill="#1b2733" font-weight="400" text-anchor="start">PS 2.000</text>
+<rect x="742" y="68" width="26" height="18" fill="#fff" stroke="#b3261e" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="776" y="83" font-size="15" fill="#1b2733" font-weight="400" text-anchor="start">Belum direncanakan</text>
+<rect x="250" y="106" width="926" height="430" rx="6" fill="#fff"/>
+<text x="270" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="start">Unit</text>
+<text x="380" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Jan</text>
+<text x="448" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Feb</text>
+<text x="516" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Mar</text>
+<text x="584" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Apr</text>
+<text x="652" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Mei</text>
+<text x="720" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Jun</text>
+<text x="788" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Jul</text>
+<text x="856" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Agu</text>
+<text x="924" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Sep</text>
+<text x="992" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Okt</text>
+<text x="1060" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Nov</text>
+<text x="1128" y="136" font-size="15" fill="#55636f" font-weight="600" text-anchor="middle">Des</text>
+<line x1="262" x2="1164" y1="150" y2="150" stroke="#d3dae0"/>
+<text x="270" y="177" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit A</text>
+<rect x="488" y="157" width="56" height="28" fill="#dbe7f2"/><text x="516" y="177" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="624" y="157" width="56" height="28" fill="#a9c8e4"/><text x="652" y="177" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="828" y="157" width="56" height="28" fill="#dbe7f2"/><text x="856" y="177" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="964" y="157" width="56" height="28" fill="#4a86bd"/><text x="992" y="177" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">1000</text>
+<line x1="262" x2="1164" y1="192" y2="192" stroke="#d3dae0"/>
+<text x="270" y="219" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit B</text>
+<rect x="352" y="199" width="56" height="28" fill="#dbe7f2"/><text x="380" y="219" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="488" y="199" width="56" height="28" fill="#4a86bd"/><text x="516" y="219" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">1000</text>
+<rect x="624" y="199" width="56" height="28" fill="#fff" stroke="#b3261e" stroke-width="2" stroke-dasharray="4 3"/><text x="652" y="219" font-size="15" fill="#b3261e" font-weight="600" text-anchor="middle">250</text>
+<rect x="760" y="199" width="56" height="28" fill="#a9c8e4"/><text x="788" y="219" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="896" y="199" width="56" height="28" fill="#dbe7f2"/><text x="924" y="219" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1032" y="199" width="56" height="28" fill="#173f6b"/><text x="1060" y="219" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">2000</text>
+<line x1="262" x2="1164" y1="234" y2="234" stroke="#d3dae0"/>
+<text x="270" y="261" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit C</text>
+<rect x="420" y="241" width="56" height="28" fill="#dbe7f2"/><text x="448" y="261" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="692" y="241" width="56" height="28" fill="#a9c8e4"/><text x="720" y="261" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="896" y="241" width="56" height="28" fill="#dbe7f2"/><text x="924" y="261" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1100" y="241" width="56" height="28" fill="#173f6b"/><text x="1128" y="261" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">2000</text>
+<line x1="262" x2="1164" y1="276" y2="276" stroke="#d3dae0"/>
+<text x="270" y="303" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit D</text>
+<rect x="352" y="283" width="56" height="28" fill="#a9c8e4"/><text x="380" y="303" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="488" y="283" width="56" height="28" fill="#dbe7f2"/><text x="516" y="303" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="556" y="283" width="56" height="28" fill="#173f6b"/><text x="584" y="303" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">2000</text>
+<rect x="692" y="283" width="56" height="28" fill="#dbe7f2"/><text x="720" y="303" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="828" y="283" width="56" height="28" fill="#a9c8e4"/><text x="856" y="303" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="896" y="283" width="56" height="28" fill="#dbe7f2"/><text x="924" y="303" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1032" y="283" width="56" height="28" fill="#4a86bd"/><text x="1060" y="303" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">1000</text>
+<line x1="262" x2="1164" y1="318" y2="318" stroke="#d3dae0"/>
+<text x="270" y="345" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit E</text>
+<rect x="352" y="325" width="56" height="28" fill="#a9c8e4"/><text x="380" y="345" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="556" y="325" width="56" height="28" fill="#dbe7f2"/><text x="584" y="345" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="692" y="325" width="56" height="28" fill="#4a86bd"/><text x="720" y="345" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">1000</text>
+<rect x="828" y="325" width="56" height="28" fill="#dbe7f2"/><text x="856" y="345" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1032" y="325" width="56" height="28" fill="#a9c8e4"/><text x="1060" y="345" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<line x1="262" x2="1164" y1="360" y2="360" stroke="#d3dae0"/>
+<text x="270" y="387" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit F</text>
+<rect x="556" y="367" width="56" height="28" fill="#fff" stroke="#b3261e" stroke-width="2" stroke-dasharray="4 3"/><text x="584" y="387" font-size="15" fill="#b3261e" font-weight="600" text-anchor="middle">2000</text>
+<rect x="828" y="367" width="56" height="28" fill="#dbe7f2"/><text x="856" y="387" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1032" y="367" width="56" height="28" fill="#a9c8e4"/><text x="1060" y="387" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<line x1="262" x2="1164" y1="402" y2="402" stroke="#d3dae0"/>
+<text x="270" y="429" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit G</text>
+<rect x="352" y="409" width="56" height="28" fill="#4a86bd"/><text x="380" y="429" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">1000</text>
+<rect x="488" y="409" width="56" height="28" fill="#dbe7f2"/><text x="516" y="429" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="624" y="409" width="56" height="28" fill="#a9c8e4"/><text x="652" y="429" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="760" y="409" width="56" height="28" fill="#dbe7f2"/><text x="788" y="429" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="896" y="409" width="56" height="28" fill="#173f6b"/><text x="924" y="429" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">2000</text>
+<rect x="1032" y="409" width="56" height="28" fill="#dbe7f2"/><text x="1060" y="429" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1100" y="409" width="56" height="28" fill="#a9c8e4"/><text x="1128" y="429" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<line x1="262" x2="1164" y1="444" y2="444" stroke="#d3dae0"/>
+<text x="270" y="471" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit H</text>
+<rect x="420" y="451" width="56" height="28" fill="#dbe7f2"/><text x="448" y="471" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="692" y="451" width="56" height="28" fill="#a9c8e4"/><text x="720" y="471" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="1032" y="451" width="56" height="28" fill="#dbe7f2"/><text x="1060" y="471" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<line x1="262" x2="1164" y1="486" y2="486" stroke="#d3dae0"/>
+<text x="270" y="513" font-size="16" fill="#1d5a96" font-weight="400" text-anchor="start">Unit I</text>
+<rect x="488" y="493" width="56" height="28" fill="#a9c8e4"/><text x="516" y="513" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+<rect x="624" y="493" width="56" height="28" fill="#dbe7f2"/><text x="652" y="513" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="760" y="493" width="56" height="28" fill="#173f6b"/><text x="788" y="513" font-size="15" fill="#fff" font-weight="600" text-anchor="middle">2000</text>
+<rect x="964" y="493" width="56" height="28" fill="#dbe7f2"/><text x="992" y="513" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">250</text>
+<rect x="1100" y="493" width="56" height="28" fill="#a9c8e4"/><text x="1128" y="513" font-size="15" fill="#1b2733" font-weight="600" text-anchor="middle">500</text>
+</svg>
