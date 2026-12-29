@@ -1,4 +1,4 @@
-# Lisensi
+# License
 
 Bagian ini ringkasan teknis, bukan nasihat hukum. Minta Legal memeriksa sebelum dipakai penuh.
 

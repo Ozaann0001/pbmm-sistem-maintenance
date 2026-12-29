@@ -1,8 +1,8 @@
-## Masalah
+## Problem
 
-## Perubahan
+## Changes
 
-## Cara menguji
+## How to test
 
 - [ ] `ruff check .` dan `pytest -q` lolos
 - [ ] Tidak ada data perusahaan, foto, model, atau `.env` di commit

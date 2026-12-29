@@ -1,8 +1,8 @@
-# Panduan pengembangan
+# Contributing
 
-## Alur kerja
+## Workflow
 
-1. Buat branch dari `main`, misalnya `fitur/nama-singkat` atau `perbaikan/nama-singkat`.
+1. Buat branch dari `main`, misalnya `feature/nama-singkat` atau `fix/nama-singkat`.
 2. Ubah kode, lalu tambahkan test untuk perilaku yang berubah.
 3. Jalankan pemeriksaan yang sama dengan CI:
 
@@ -13,7 +13,7 @@
 
 4. Buka pull request ke `main`. Jelaskan masalahnya, perubahannya, dan cara mengujinya.
 
-## Aturan kode
+## Code style
 
 - Batas dan aturan bisnis ditulis di `configs/*.yaml`, bukan di kode.
 - Nilai yang belum ada ditampilkan kosong. Jangan mengisi angka perkiraan tanpa keterangan.

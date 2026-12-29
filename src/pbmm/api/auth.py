@@ -1,4 +1,4 @@
-"""Akses API dengan kunci per peran. Ganti dengan SSO perusahaan saat produksi, lihat docs/OPERASI.md."""
+"""Akses API dengan API key per role. Ganti dengan SSO perusahaan saat produksi, lihat docs/OPERATIONS.md."""
 
 import hmac
 import os
@@ -21,9 +21,9 @@ def _keys() -> list[tuple[str, User]]:
         try:
             name, role, key = item.split(":", 2)
         except ValueError:
-            raise RuntimeError("PBMM_API_KEYS harus berformat nama:peran:kunci") from None
+            raise RuntimeError("PBMM_API_KEYS harus berformat name:role:key") from None
         if role not in ROLES or len(key) < 24:
-            raise RuntimeError(f"PBMM_API_KEYS untuk '{name}': peran tidak dikenal atau kunci kurang dari 24 karakter")
+            raise RuntimeError(f"PBMM_API_KEYS untuk '{name}': role tidak dikenal atau API key kurang dari 24 karakter")
         out.append((key, User(name, role)))
     return out
 
@@ -37,14 +37,14 @@ def current_user(x_api_key: str = Header(default="")) -> User:
         if hmac.compare_digest(key.encode(), x_api_key.encode()):
             found = user
     if found is None:
-        raise HTTPException(401, "Kunci API salah atau belum diisi")
+        raise HTTPException(401, "API key salah atau belum diisi")
     return found
 
 
 def need(*roles: str):
     def check(user: User = Depends(current_user)) -> User:
         if user.role != "admin" and user.role not in roles:
-            raise HTTPException(403, f"Hanya untuk peran: {', '.join(roles)}")
+            raise HTTPException(403, f"Hanya untuk role: {', '.join(roles)}")
         return user
 
     return check

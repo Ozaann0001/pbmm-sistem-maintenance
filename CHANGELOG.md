@@ -1,4 +1,8 @@
-# Riwayat perubahan
+# Changelog
+
+## Unreleased
+
+- Nama file dokumentasi, heading, dan istilah developer memakai istilah standar, misalnya `ARCHITECTURE.md` dan API key.
 
 ## 0.1.0, 29 Desember 2026
 

@@ -1,4 +1,4 @@
-# Antarmuka
+# User interface
 
 Dashboard ini dibuat untuk pekerjaan Planner di laptop. Susunan menunya mengikuti dokumentasi [Atlas CMMS](https://github.com/Grashjs/cmms), supaya mudah dipahami kalau Atlas nanti ikut dipakai. Kodenya ditulis sendiri, tidak menyalin source Atlas.
 
@@ -14,7 +14,7 @@ Dashboard ini dibuat untuk pekerjaan Planner di laptop. Susunan menunya mengikut
 | Biaya | SPV, Planner | Realisasi dan budget kumulatif, cost range Monte Carlo, lalu per unit | Analytics |
 | KPI | SPV | PA, MTBF, MTTR, dan PM tepat waktu | Analytics |
 
-![Sketsa halaman Jadwal PS](gambar/papan-jadwal.svg)
+![Sketsa halaman Jadwal PS](images/schedule-board.svg)
 
 ## Aturan tampilan
 
@@ -31,4 +31,4 @@ Dashboard ini dibuat untuk pekerjaan Planner di laptop. Susunan menunya mengikut
 | `style.css` | Warna dan tata letak. Warna utama ada di `:root` |
 | `ui.js` | Akses API, format angka, dan dialog |
 
-Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu peran disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.
+Tidak ada proses build. Simpan file, lalu muat ulang browser. Tombol yang tidak boleh dipakai suatu role disembunyikan atau dimatikan, dan server tetap memeriksa ulang perannya.

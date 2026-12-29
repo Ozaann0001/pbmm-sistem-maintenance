@@ -29,7 +29,7 @@ export async function api(path, opt = {}) {
   const r = await fetch(`/api/${path}`, { ...opt, headers });
   if (r.status === 401) {
     login();
-    throw new Error("Masuk dulu dengan kunci API");
+    throw new Error("Masuk dulu dengan API key");
   }
   if (!r.ok) {
     const d = (await r.json().catch(() => ({}))).detail;

@@ -1,15 +1,15 @@
 # API
 
-Kirim kunci akses di header `X-API-Key`. Peran `admin` boleh memakai semua endpoint. Skema lengkapnya ada di `/docs` kalau aplikasi dijalankan dengan `PBMM_DEV=1`.
+Kirim API key di header `X-API-Key`. Role `admin` boleh memakai semua endpoint. Skema lengkapnya ada di `/docs` kalau aplikasi dijalankan dengan `PBMM_DEV=1`.
 
 ```bash
 curl -H "X-API-Key: $KUNCI" http://localhost:8001/api/alerts
 ```
 
-| Metode | Alamat | Isi | Peran |
+| Metode | Alamat | Isi | Role |
 |---|---|---|---|
 | GET | `/api/health` | Cek aplikasi hidup | terbuka |
-| GET | `/api/me` | Nama dan peran pemilik kunci | semua yang masuk |
+| GET | `/api/me` | Nama dan role pemilik API key | semua yang masuk |
 | GET | `/api/units` | Daftar unit aktif | semua yang masuk |
 | GET | `/api/alerts` | Daftar alert | semua yang masuk |
 | POST | `/api/alerts/{alert_id}` | Tindak lanjuti atau tutup alert | mekanik, foreman, planner, spv, qhse |
@@ -28,7 +28,7 @@ curl -H "X-API-Key: $KUNCI" http://localhost:8001/api/alerts
 
 | Kode | Arti |
 |---|---|
-| 401 | Kunci tidak ada atau salah |
-| 403 | Peran tidak boleh memakai endpoint ini |
+| 401 | API key tidak ada atau salah |
+| 403 | Role tidak boleh memakai endpoint ini |
 | 404 | Data tidak ditemukan |
 | 422 | Isian tidak valid |

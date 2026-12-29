@@ -11,7 +11,7 @@ def test_auth(web, monkeypatch):
     assert web.get("/api/alerts", headers={"X-API-Key": "salah"}).status_code == 401
     assert web.get("/api/me", headers=key("planner")).json() ["role"] == "planner"
     monkeypatch.delenv("PBMM_API_KEYS")
-    assert web.get("/api/alerts").status_code == 401  # tanpa kunci terdaftar, API tetap tertutup
+    assert web.get("/api/alerts").status_code == 401  # tanpa API key terdaftar, API tetap tertutup
 
 
 def test_every_data_route_needs_a_key(web):

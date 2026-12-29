@@ -1,4 +1,4 @@
-# Operasi harian
+# Operations
 
 ## Jadwal
 
@@ -8,19 +8,19 @@ Container `jobs` menghitung ulang alert setiap jam. Tanpa Docker, jadwalkan `pbm
 |---|---|---|
 | Setiap minggu | Mekanik | Isi hour meter |
 | Setiap minggu | Planner | Import MO, biaya, dan hasil lab. Tutup alert yang selesai, dengan catatan |
-| Setiap bulan | IT | Uji restore backup, pasang update keamanan |
+| Setiap bulan | IT | Uji restore backup, pasang security update |
 
-## Kunci akses
+## API key
 
-Buat satu kunci untuk satu orang, bukan satu kunci per peran. Nama pada kunci tercatat saat alert ditangani.
-Untuk mencabut akses, hapus kuncinya dari `PBMM_API_KEYS` di `.env`, lalu jalankan `docker compose up -d`.
+Buat satu API key untuk satu orang, bukan satu API key per role. Nama pada API key tercatat saat alert ditangani.
+Untuk mencabut akses, hapus API key-nya dari `PBMM_API_KEYS` di `.env`, lalu jalankan `docker compose up -d`.
 
-## Keamanan
+## Security
 
 - Isi `.env` hanya di server. File itu, data perusahaan, foto, model, dan backup sudah dikecualikan dari git. Jalankan `chmod 600 .env`.
-- Kalau kunci atau password pernah masuk git atau chat, ganti segera. Menghapus filenya saja tidak cukup.
+- Kalau API key atau password pernah masuk git atau chat, ganti segera. Menghapus filenya saja tidak cukup.
 - Aplikasi hanya terbuka di `127.0.0.1`. Pasang reverse proxy HTTPS di depannya, batasi ukuran upload di proxy (30 MB cukup), dan batasi percobaan masuk per alamat IP.
-- `PBMM_DEV=1` membuka semua akses tanpa kunci. Jangan dipakai di server.
+- `PBMM_DEV=1` membuka semua akses tanpa API key. Jangan dipakai di server.
 - Buka file model hanya dari sumber internal, karena file `.joblib` dan `.pt` bisa menjalankan kode saat dibuka.
 
 ## Backup dan restore
@@ -39,10 +39,10 @@ docker compose start web jobs
 
 Simpan backup di server lain dengan akses terbatas.
 
-## Kalau ada masalah
+## Troubleshooting
 
 | Gejala | Cek |
 |---|---|
 | Web tidak healthy | `docker compose logs web` |
-| Semua orang ditolak masuk | `PBMM_API_KEYS`: format `nama:peran:kunci`, kunci minimal 24 karakter |
+| Semua orang ditolak masuk | `PBMM_API_KEYS`: format `name:role:key`, API key minimal 24 karakter |
 | Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |
