@@ -1,5 +1,6 @@
 from datetime import date
 
+import pytest
 from conftest import key
 
 from pbmm.core import db
@@ -32,3 +33,16 @@ def test_unit_detail(web):
     r = web.get("/api/unit-detail/WL-82", headers=key("mekanik"))
     assert r.status_code == 200 and r.json()["code"] == "WL-82"
     assert web.get("/api/unit-detail/XX-99", headers=key("mekanik")).status_code in (404, 422)
+
+
+@pytest.mark.parametrize("hm", ["Infinity", "NaN", "1e400", "-1"])
+def test_bad_hour_meter_is_refused_and_views_keep_working(web, hm):
+    body = f'{{"unit": "WL-82", "day": "{date.today()}", "hm": {hm}}}'
+    r = web.post("/api/hour-meters", headers={**key("mekanik"), "Content-Type": "application/json"}, content=body)
+    assert r.status_code == 422 and r.json()["detail"][0]["loc"][-1] == "hm"
+    assert web.get("/api/unit-status", headers=key("spv")).status_code == 200
+
+
+@pytest.mark.parametrize("path", ["ps-plan", "ps-board", "budget", "cost-range"])
+def test_impossible_year_is_refused(web, path):
+    assert web.get(f"/api/{path}?year=0", headers=key("planner")).status_code == 422

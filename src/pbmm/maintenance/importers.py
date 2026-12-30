@@ -1,5 +1,6 @@
 """Import file PBMM. Semua fungsi aman dijalankan ulang dan mengembalikan jumlah baris."""
 
+import math
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -202,8 +203,8 @@ def check_hour_meter(s: Session, unit: str, day: date, hm: float) -> str | None:
 
 
 def add_hour_meter(s: Session, unit: str, day: date, hm: float, source: str = "manual") -> HourMeter:
-    if hm < 0:
-        raise ValueError("HM tidak boleh negatif")
+    if not (math.isfinite(hm) and hm >= 0):
+        raise ValueError("HM harus angka nol atau lebih")
     reason = check_hour_meter(s, unit, day, hm)
     row = s.scalars(select(HourMeter).where(HourMeter.unit == unit, HourMeter.day == day, HourMeter.source == source)).first()
     if row is None:
@@ -262,7 +263,10 @@ def _cost(s: Session, code: str, r: dict) -> None:
     m, cat, mo = month.date().replace(day=1), _text(r.get("category")) or "total", _text(r.get("mo_no")) or ""
     row = s.scalars(select(Cost).where(Cost.unit == code, Cost.month == m, Cost.category == cat, Cost.mo_no == mo)).first()
     row = row or Cost(unit=code, month=m, category=cat, mo_no=mo)
-    row.amount = float(r["amount"])
+    amount = float(r["amount"])
+    if not math.isfinite(amount):
+        raise ValueError("biaya kosong atau bukan angka")
+    row.amount = amount
     row.corrosion = (_text(r.get("corrosion")) or "").lower() in ("1", "ya", "y", "true")
     s.add(row)
 

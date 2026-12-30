@@ -2,12 +2,15 @@
 
 import argparse
 import json
+import logging
 import time
 from datetime import date
 from pathlib import Path
 
 from .core import db, modules, units
 from .core.runner import run_rules
+
+log = logging.getLogger(__name__)
 
 
 def show(x) -> None:
@@ -17,10 +20,15 @@ def show(x) -> None:
 def _jobs(every: float) -> None:
     """Pekerjaan rutin: hitung ulang alert, lalu jalankan pembersihan milik modul."""
     while True:
-        with db.session() as s:
-            show(run_rules(s))
-            if "qhse" in modules.INSTALLED:
-                show({"gambar_dihapus": modules.load("qhse", "pipeline").purge_expired(s)})
+        try:
+            with db.session() as s:
+                show(run_rules(s))
+                if "qhse" in modules.INSTALLED:
+                    show({"gambar_dihapus": modules.load("qhse", "pipeline").purge_expired(s)})
+        except Exception:
+            if not every:
+                raise
+            log.exception("pekerjaan rutin gagal, dicoba lagi pada putaran berikutnya")
         if not every:
             return
         time.sleep(every)

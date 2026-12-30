@@ -1,5 +1,6 @@
 import re
 
+import pytest
 from conftest import key
 
 from pbmm.api.app import app
@@ -29,3 +30,25 @@ def test_header_keamanan_dan_docs_tertutup(web):
     assert "frame-ancestors 'none'" in r.headers["content-security-policy"] and r.headers["x-content-type-options"] == "nosniff"
     assert web.get("/api/health").headers["cache-control"] == "no-store"
     assert web.get("/docs").status_code == web.get("/openapi.json").status_code == 404
+
+
+def test_routine_jobs_survive_one_failure(monkeypatch):
+    from pbmm import cli
+
+    calls = []
+
+    def rules(_):
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("database sedang restart")
+        return {}
+
+    def sleep(_):
+        if len(calls) == 2:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(cli, "run_rules", rules)
+    monkeypatch.setattr(cli.time, "sleep", sleep)
+    with pytest.raises(KeyboardInterrupt):
+        cli._jobs(1)
+    assert len(calls) == 2

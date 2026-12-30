@@ -69,7 +69,9 @@ def deliver(s: Session) -> int:
     if not url:
         return 0
     sent = 0
-    for a in s.scalars(select(Alert).where(Alert.sent.is_(False), Alert.status == "open").order_by(Alert.id)):
+    # Baris dikunci di PostgreSQL, supaya dua proses tidak mengirim alert yang sama.
+    q = select(Alert).where(Alert.sent.is_(False), Alert.status == "open").order_by(Alert.id).with_for_update(skip_locked=True)
+    for a in s.scalars(q):
         try:
             httpx.post(
                 url,

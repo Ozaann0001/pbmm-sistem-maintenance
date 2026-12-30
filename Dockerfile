@@ -1,8 +1,8 @@
 FROM python:3.13-slim
 WORKDIR /app
-COPY pyproject.toml ./
+COPY pyproject.toml requirements.lock ./
 COPY src ./src
-RUN pip install --no-cache-dir ".[postgres]"
+RUN pip install --no-cache-dir -c requirements.lock ".[postgres]"
 COPY configs ./configs
 RUN useradd --uid 10001 pbmm && mkdir -p storage models && chown pbmm storage
 USER pbmm

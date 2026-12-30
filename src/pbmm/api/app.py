@@ -5,6 +5,8 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import select
@@ -45,6 +47,12 @@ async def security_headers(request: Request, call_next):
     if request.url.path.startswith("/api/"):
         response.headers.setdefault("Cache-Control", "no-store")
     return response
+
+
+@app.exception_handler(RequestValidationError)
+def invalid_input(_: Request, e: RequestValidationError) -> JSONResponse:
+    """Nilai yang ditolak tidak dikirim balik, karena NaN dan Infinity tidak bisa ditulis sebagai JSON."""
+    return JSONResponse({"detail": [{k: x[k] for k in ("type", "loc", "msg")} for x in e.errors()]}, 422)
 
 
 @app.get("/api/health")

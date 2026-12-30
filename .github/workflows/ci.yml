@@ -18,6 +18,6 @@ jobs:
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -e ".[dev,postgres]"
+      - run: pip install -c requirements.lock -e ".[dev,postgres]"
       - run: ruff check .
       - run: pytest -q

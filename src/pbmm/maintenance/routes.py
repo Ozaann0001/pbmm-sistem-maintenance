@@ -1,8 +1,9 @@
 """API maintenance: hour meter, jadwal PS, budget, dan KPI."""
 
 from datetime import date, timedelta
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -15,12 +16,13 @@ from . import cost_range, importers, kpi, ps, rbi, rules
 from .tables import Breakdown, Cost, HmForecast, HourMeter, MaintenanceOrder, OilSample, PsPlan
 
 router = APIRouter()
+Year = Annotated[int, Query(ge=2000, le=2100)]
 
 
 class HmIn(BaseModel):
     unit: str
     day: date
-    hm: float = Field(ge=0)
+    hm: float = Field(ge=0, allow_inf_nan=False)
 
 
 @router.post("/api/hour-meters")
@@ -46,7 +48,7 @@ def unit_status(s: Session = Depends(get_session), _: User = Depends(current_use
 
 
 @router.get("/api/ps-plan")
-def ps_plan(year: int, s: Session = Depends(get_session), _: User = Depends(current_user)) -> list[dict]:
+def ps_plan(year: Year, s: Session = Depends(get_session), _: User = Depends(current_user)) -> list[dict]:
     q = select(PsPlan).where(PsPlan.month.between(date(year, 1, 1), date(year, 12, 31))).order_by(PsPlan.unit, PsPlan.month)
     return [row_dict(p, "id", "unit", "month", "stage", "parts_ready", "due", "done", "mo_no") for p in s.scalars(q)]
 
@@ -61,7 +63,7 @@ def years(s: Session = Depends(get_session), _: User = Depends(current_user)) ->
 
 
 @router.get("/api/ps-board")
-def ps_board(year: int, s: Session = Depends(get_session), _: User = Depends(current_user)) -> list[dict]:
+def ps_board(year: Year, s: Session = Depends(get_session), _: User = Depends(current_user)) -> list[dict]:
     """Rencana PS per unit, lengkap dengan batas HM dan PS yang belum ada di rencana."""
     out = []
     q = select(HmForecast, Unit).join(Unit, Unit.code == HmForecast.unit).where(HmForecast.year == year).order_by(HmForecast.unit)
@@ -121,7 +123,7 @@ def update_plan(plan_id: int, body: PlanIn, s: Session = Depends(get_session), _
 
 
 @router.get("/api/budget")
-def budget(year: int, s: Session = Depends(get_session), _: User = Depends(current_user)) -> dict:
+def budget(year: Year, s: Session = Depends(get_session), _: User = Depends(current_user)) -> dict:
     actual, plan = importers.costs_by_month(s, year)
     key = importers.ALL_UNITS
     last = max(actual[key], default=0)
@@ -140,7 +142,7 @@ def budget(year: int, s: Session = Depends(get_session), _: User = Depends(curre
 
 
 @router.get("/api/cost-range")
-def get_cost_range(year: int, s: Session = Depends(get_session), _: User = Depends(current_user)) -> dict:
+def get_cost_range(year: Year, s: Session = Depends(get_session), _: User = Depends(current_user)) -> dict:
     return cost_range.forecast(s, year)
 
 
