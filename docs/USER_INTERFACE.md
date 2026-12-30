@@ -10,7 +10,7 @@ Dashboard ini dibuat untuk pekerjaan Planner di laptop. Susunan menunya mengikut
 | Jadwal PS | Planner | Satu baris satu unit, satu kotak satu PS. PS yang seharusnya ada menurut hour meter tetapi tidak direncanakan muncul sebagai kotak merah putus-putus | Preventive Maintenance |
 | Prioritas | Planner, SPV | Unit dengan oli CRITICAL di atas, lalu urutan menurut perkiraan jam berhenti. Peluang breakdown hanya tampil setelah modelnya lolos uji | Work Orders, prioritas |
 | Unit | Semua | Hour meter, PS berikutnya, KPI, oil analysis terhadap batas lab, biaya, MO, dan breakdown satu unit | Assets |
-| Hour meter | Mekanik | Satu lembar untuk semua unit. Enter pindah ke unit berikutnya | Meters |
+| Hour meter | Mekanik | Laporan harian berformat tetap, lalu satu lembar untuk semua unit. Enter pindah ke unit berikutnya | Meters |
 | Biaya | SPV, Planner | Realisasi dan budget kumulatif, cost range Monte Carlo, lalu per unit | Analytics |
 | KPI | SPV | PA, MTBF, MTTR, dan PM tepat waktu | Analytics |
 

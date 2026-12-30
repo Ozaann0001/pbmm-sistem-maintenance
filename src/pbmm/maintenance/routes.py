@@ -10,10 +10,10 @@ from sqlalchemy.orm import Session
 
 from ..api.auth import User, current_user, need
 from ..api.deps import get_session, row_dict, unit_code
-from ..core import config
+from ..core import config, db
 from ..core.db import Alert, Unit
-from . import cost_range, importers, kpi, ps, rbi, rules
-from .tables import Breakdown, Cost, HmForecast, HourMeter, MaintenanceOrder, OilSample, PsPlan
+from . import cost_range, daily_report, importers, kpi, ps, rbi, rules
+from .tables import Breakdown, Cost, DailyReport, DailyReportLine, HmForecast, HourMeter, MaintenanceOrder, OilSample, PsPlan
 
 router = APIRouter()
 Year = Annotated[int, Query(ge=2000, le=2100)]
@@ -27,10 +27,36 @@ class HmIn(BaseModel):
 
 @router.post("/api/hour-meters")
 def add_hm(body: HmIn, s: Session = Depends(get_session), _: User = Depends(need("mekanik", "foreman", "planner", "sistem"))) -> dict:
-    if body.day > date.today():
+    if body.day > db.today():
         raise HTTPException(422, "Tanggal di masa depan")
     row = importers.add_hour_meter(s, unit_code(s, body.unit), body.day, body.hm)
     return {"valid": row.valid, "note": row.note}
+
+
+class ReportIn(BaseModel):
+    day: date
+    text: str = Field(max_length=10_000)
+    message_id: str | None = Field(default=None, min_length=1, max_length=64)
+    check_only: bool = False
+
+
+@router.post("/api/daily-reports")
+def add_report(body: ReportIn, s: Session = Depends(get_session), user: User = Depends(need("mekanik", "foreman", "planner", "sistem"))) -> dict:
+    if body.day > db.today():
+        raise HTTPException(422, "Tanggal di masa depan")
+    try:
+        out = daily_report.save(s, body.day, body.text, user.name, body.message_id)
+    except ValueError as e:
+        raise HTTPException(422, str(e)) from None
+    if body.check_only:
+        s.rollback()
+    return out
+
+
+@router.get("/api/daily-reports")
+def list_reports(s: Session = Depends(get_session), _: User = Depends(current_user)) -> list[dict]:
+    rows = s.scalars(select(DailyReport).order_by(DailyReport.id.desc()).limit(30))
+    return [row_dict(r, "id", "day", "by", "received", "raw") for r in rows]
 
 
 @router.get("/api/unit-status")
@@ -93,6 +119,7 @@ def unit_detail(code: str, s: Session = Depends(get_session), _: User = Depends(
     oil = s.scalars(select(OilSample).where(OilSample.unit == code).order_by(OilSample.sampled))
     orders = s.scalars(select(MaintenanceOrder).where(MaintenanceOrder.unit == code).order_by(MaintenanceOrder.created.desc()).limit(50))
     downs = s.scalars(select(Breakdown).where(Breakdown.unit == code).order_by(Breakdown.started.desc()).limit(50))
+    reports = s.scalars(select(DailyReportLine).where(DailyReportLine.unit == code).order_by(DailyReportLine.day.desc(), DailyReportLine.id.desc()).limit(30))
     alerts = s.scalars(select(Alert).where(Alert.subject == code, Alert.status != "closed").order_by(Alert.id))
     return {
         **row_dict(s.get(Unit, code), "code", "kind", "model", "location"),
@@ -101,6 +128,7 @@ def unit_detail(code: str, s: Session = Depends(get_session), _: User = Depends(
         "oil": [row_dict(o, "lab_no", "component", "sampled", "received", "hm", "lab_status", "results") | {"limits": limits.get(o.component, {})} for o in oil],
         "orders": [row_dict(m, "mo_no", "kind", "component", "failure_code", "created", "planned", "finished") for m in orders],
         "breakdowns": [row_dict(b, "component", "started", "ended", "cause") for b in downs],
+        "reports": [row_dict(r, "day", "hm", "work", "status", "by") for r in reports],
         "alerts": [row_dict(a, "id", "message", "pic", "source", "status") for a in alerts],
     }
 
@@ -155,7 +183,7 @@ def priority(s: Session = Depends(get_session), _: User = Depends(current_user))
 def kpis(
     first: date | None = None, last: date | None = None, s: Session = Depends(get_session), _: User = Depends(current_user)
 ) -> list[dict]:
-    last = last or date.today()
+    last = last or db.today()
     first = first or last - timedelta(days=30)
     if first > last:
         raise HTTPException(422, "Tanggal awal setelah tanggal akhir")

@@ -11,7 +11,8 @@
    pytest -q
    ```
 
-4. Buka pull request ke `main`. Jelaskan masalahnya, perubahannya, dan cara mengujinya.
+4. Kalau tabel berubah, jalankan `python scripts/schema.py`. Kalau perilaku berubah, perbarui contoh di `docs/PRD.md`.
+5. Buka pull request ke `main`. Jelaskan masalahnya, perubahannya, dan cara mengujinya.
 
 ## Code style
 

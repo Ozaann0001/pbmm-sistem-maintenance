@@ -18,6 +18,7 @@ Data maintenance alat berat biasanya tersebar di beberapa file. Rencana PS ada d
 | Fitur | Penjelasan |
 |---|---|
 | Jadwal PS dari hour meter | Menghitung batas 250, 500, 1.000, dan 2.000 jam, lalu menandai PS yang tidak ada di rencana |
+| Laporan harian | Teks `UNIT \| HM \| PEKERJAAN \| STATUS` diperiksa, masuk ke riwayat unit, dan tidak tersimpan dobel |
 | Alert per PIC | Tujuh kelompok aturan, dari hour meter yang tidak diperbarui sampai kerusakan berulang |
 | Cost range | Simulasi Monte Carlo untuk rentang biaya setahun, P10 sampai P90 |
 | Prioritas inspeksi | Peluang breakdown Bayesian (Gamma-Poisson) dikali jam berhenti. Hanya tampil setelah modelnya lolos uji |
@@ -114,6 +115,8 @@ Aplikasi hanya terbuka di `127.0.0.1:8001`. Pasang reverse proxy HTTPS di depann
 
 | Dokumen | Isi |
 |---|---|
+| [PRD](docs/PRD.md) | Tujuan, pengguna, contoh input dan output, serta batas cakupan |
+| [SCHEMA](docs/SCHEMA.md) | Semua tabel dan kolom database |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Arsitektur dan struktur project |
 | [USER_INTERFACE](docs/USER_INTERFACE.md) | Isi dan pengguna tiap halaman |
 | [API](docs/API.md) | Daftar endpoint dan role yang boleh memakainya |

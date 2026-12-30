@@ -15,6 +15,8 @@ curl -H "X-API-Key: $KUNCI" http://localhost:8001/api/alerts
 | POST | `/api/alerts/{alert_id}` | Tindak lanjuti atau tutup alert | mekanik, foreman, planner, spv, qhse |
 | POST | `/api/rules/run` | Hitung ulang alert | planner, spv, sistem |
 | POST | `/api/hour-meters` | Isi hour meter | mekanik, foreman, planner, sistem |
+| POST | `/api/daily-reports` | Laporan harian. `check_only` memeriksa tanpa menyimpan, `message_id` mencegah pesan yang sama masuk dua kali | mekanik, foreman, planner, sistem |
+| GET | `/api/daily-reports` | 30 laporan terakhir, teks asli | semua yang masuk |
 | GET | `/api/unit-status` | Hour meter terakhir dan PS berikutnya | semua yang masuk |
 | GET | `/api/ps-plan` | Rencana PS setahun | semua yang masuk |
 | GET | `/api/years` | Tahun yang punya data | semua yang masuk |

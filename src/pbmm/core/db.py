@@ -1,7 +1,8 @@
 """Koneksi database dan tabel bersama. Tabel tiap improvement ada di <modul>/tables.py. SQLite untuk development, PostgreSQL untuk server."""
 
+import os
 from contextlib import contextmanager
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta, timezone
 
 from sqlalchemy import String, create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
@@ -14,11 +15,19 @@ def now() -> datetime:
     return datetime.now(UTC).replace(tzinfo=None)
 
 
+def today(at: datetime | None = None) -> date:
+    """Tanggal di lokasi kerja. Tanpa ini, isian sebelum jam 08.00 WITA ditolak server yang memakai UTC."""
+    hours = float(os.getenv("PBMM_UTC_OFFSET") or 8)
+    return (at or datetime.now(UTC)).astimezone(timezone(timedelta(hours=hours))).date()
+
+
 class Base(DeclarativeBase):
     pass
 
 
 class Unit(Base):
+    """Daftar unit. Kode unit menjadi acuan semua tabel lain."""
+
     __tablename__ = "units"
     code: Mapped[str] = mapped_column(String(16), primary_key=True)
     kind: Mapped[str] = mapped_column(String(32))
@@ -28,6 +37,8 @@ class Unit(Base):
 
 
 class Alert(Base):
+    """Pekerjaan atau tindakan aktif, satu PIC per baris. Waktu disimpan dalam UTC."""
+
     __tablename__ = "alerts"
     id: Mapped[int] = mapped_column(primary_key=True)
     key: Mapped[str] = mapped_column(String(200), index=True)
@@ -59,8 +70,13 @@ def engine():
 
             @event.listens_for(_engine, "connect")
             def _fk(conn, _):
+                conn.isolation_level = None  # transaksi diatur lewat BEGIN di bawah, supaya rollback dan savepoint bekerja
                 conn.execute("PRAGMA foreign_keys=ON")
                 conn.execute("PRAGMA journal_mode=WAL")
+
+            @event.listens_for(_engine, "begin")
+            def _begin(conn):
+                conn.exec_driver_sql("BEGIN")
 
     return _engine
 

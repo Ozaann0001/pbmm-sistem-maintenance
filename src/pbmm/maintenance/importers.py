@@ -11,7 +11,7 @@ import pandas as pd
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
-from ..core import config, units
+from ..core import config, db, units
 from ..core.db import Unit
 from .tables import Breakdown, Budget, Cost, HmForecast, HourMeter, MaintenanceOrder, OilSample, PsPart, PsPlan, PurchaseItem
 
@@ -186,7 +186,7 @@ def _try_date(v: object):
 
 def check_hour_meter(s: Session, unit: str, day: date, hm: float) -> str | None:
     """Alasan HM tidak wajar, atau None kalau wajar. Pembandingnya HM valid terdekat sebelum dan sesudah."""
-    if day > date.today():
+    if day > db.today():
         return "tanggal di masa depan"
     q = select(HourMeter).where(HourMeter.unit == unit, HourMeter.valid.is_(True))
     before = s.scalars(q.where(HourMeter.day < day).order_by(HourMeter.day.desc())).first()

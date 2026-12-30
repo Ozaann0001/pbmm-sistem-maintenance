@@ -5,10 +5,12 @@ from datetime import date, datetime
 from sqlalchemy import JSON, ForeignKey, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from ..core.db import Base
+from ..core.db import Base, now
 
 
 class HourMeter(Base):
+    """Pembacaan hour meter. Angka yang tidak wajar tetap disimpan dengan valid = false dan alasannya di note."""
+
     __tablename__ = "hour_meters"
     __table_args__ = (UniqueConstraint("unit", "day", "source"),)
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -31,6 +33,8 @@ class HmForecast(Base):
 
 
 class PsPlan(Base):
+    """Rencana PS dari Draft PS, satu baris per unit per bulan."""
+
     __tablename__ = "ps_plans"
     __table_args__ = (UniqueConstraint("unit", "month"),)
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -44,6 +48,8 @@ class PsPlan(Base):
 
 
 class PsPart(Base):
+    """Daftar part untuk tiap tahap PS menurut model unit."""
+
     __tablename__ = "ps_parts"
     id: Mapped[int] = mapped_column(primary_key=True)
     model: Mapped[str] = mapped_column(String(32), index=True)
@@ -63,6 +69,8 @@ class Budget(Base):
 
 
 class Cost(Base):
+    """Biaya aktual per unit dan bulan."""
+
     __tablename__ = "costs"
     __table_args__ = (UniqueConstraint("unit", "month", "category", "mo_no"),)
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -75,6 +83,8 @@ class Cost(Base):
 
 
 class PurchaseItem(Base):
+    """Item Annual Purchase Plan."""
+
     __tablename__ = "purchase_items"
     year: Mapped[int] = mapped_column(primary_key=True)
     line: Mapped[int] = mapped_column(primary_key=True)
@@ -86,6 +96,8 @@ class PurchaseItem(Base):
 
 
 class OilSample(Base):
+    """Hasil lab oil analysis."""
+
     __tablename__ = "oil_samples"
     lab_no: Mapped[str] = mapped_column(String(32), primary_key=True)
     unit: Mapped[str] = mapped_column(ForeignKey("units.code"), index=True)
@@ -113,6 +125,8 @@ class MaintenanceOrder(Base):
 
 
 class Breakdown(Base):
+    """Riwayat breakdown untuk MTBF, MTTR, dan prioritas."""
+
     __tablename__ = "breakdowns"
     __table_args__ = (UniqueConstraint("unit", "started", "component"),)
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -121,3 +135,30 @@ class Breakdown(Base):
     started: Mapped[datetime]
     ended: Mapped[datetime | None]
     cause: Mapped[str | None]
+
+
+class DailyReport(Base):
+    """Teks laporan seperti yang dikirim. key mencegah laporan yang sama tersimpan dua kali."""
+
+    __tablename__ = "daily_reports"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(80), unique=True)
+    day: Mapped[date] = mapped_column(index=True)
+    by: Mapped[str] = mapped_column(String(64))
+    received: Mapped[datetime] = mapped_column(default=now)
+    raw: Mapped[str]
+    rejected: Mapped[int] = mapped_column(default=0)  # baris yang ditolak. Selama masih ada, laporan boleh dikirim ulang
+
+
+class DailyReportLine(Base):
+    """Hasil baca laporan. Koreksi di hari yang sama memperbarui baris, bukan menambah."""
+
+    __tablename__ = "daily_report_lines"
+    __table_args__ = (UniqueConstraint("unit", "day", "work"),)
+    id: Mapped[int] = mapped_column(primary_key=True)
+    unit: Mapped[str] = mapped_column(ForeignKey("units.code"), index=True)
+    day: Mapped[date]
+    hm: Mapped[float | None]
+    work: Mapped[str] = mapped_column(String(200))
+    status: Mapped[str] = mapped_column(String(16))
+    by: Mapped[str] = mapped_column(String(64))

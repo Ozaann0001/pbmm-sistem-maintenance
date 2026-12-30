@@ -1,5 +1,5 @@
 // Meja kerja Planner. Susunan menu mengikuti dokumentasi Atlas CMMS: Work Orders, Preventive Maintenance, Assets, Meters, Analytics.
-import { $, act, api, ask, can, day, el, fmt, modal, pct, router, state, svg, toast, today } from "./ui.js";
+import { $, act, age, api, ask, can, day, el, fmt, modal, oldest, pct, router, state, svg, toast, today } from "./ui.js";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 const STAGES = [250, 500, 1000, 2000];
@@ -27,7 +27,8 @@ async function jobs(_, alerts) {
   const pic = keep("pic") || "";
   const view = keep("view") || "kolom";
   const pics = [...new Set(alerts.map((a) => a.pic))].sort();
-  const mine = alerts.filter((a) => !pic || a.pic === pic);
+  const mine = oldest(alerts.filter((a) => !pic || a.pic === pic));
+  const past = closed.filter((a) => !pic || a.pic === pic);
   const set = (k, v) => () => { keep(k, v); state.show(); };
   const move = (a, status) => act(async () => {
     const note = status === "closed" ? await ask(`Tindakan untuk ${a.subject}`) : "";
@@ -39,7 +40,7 @@ async function jobs(_, alerts) {
   const actions = (a) => el("span", { class: "do" }, a.status === "open" && el("button", { onclick: move(a, "ack") }, "Kerjakan"), " ", el("button", { onclick: move(a, "closed") }, "Tutup"));
   const card = (a) => el("article", { class: "job" }, el("header", {}, el("span", {}, name(a)), el("span", {}, a.pic)), el("p", {}, a.message),
     a.status === "closed" && el("p", { class: "muted" }, `${a.handled_by || "Sistem"}: ${a.note || "Data sudah normal"}`),
-    el("footer", {}, a.status === "ack" ? `Dikerjakan ${a.handled_by}` : a.source, a.status !== "closed" && actions(a)));
+    el("footer", {}, a.status === "closed" ? a.source : `${age(a.created)}. ${a.status === "ack" ? `Dikerjakan ${a.handled_by}` : a.source}`, a.status !== "closed" && actions(a)));
   const column = (title, rows, empty) => el("section", {}, el("h3", {}, title, el("span", {}, rows.length)), rows.length ? rows.map(card) : el("p", { class: "empty" }, empty));
   return [
     top("Pekerjaan", "Setiap baris berasal dari data yang di-import dan punya satu PIC. Tutup pekerjaan setelah tindakannya selesai.",
@@ -48,9 +49,10 @@ async function jobs(_, alerts) {
       can("planner", "spv", "sistem") && el("button", { onclick: act(async () => { const r = await api("rules/run", { method: "POST" }); await state.show(); toast(`${r.maintenance.new} pekerjaan baru, ${r.maintenance.resolved} selesai karena datanya sudah normal.`); }) }, "Hitung ulang")),
     view === "kolom"
       ? el("div", { class: "columns" }, column("Baru", mine.filter((a) => a.status === "open"), "Tidak ada pekerjaan baru."),
-        column("Dikerjakan", mine.filter((a) => a.status === "ack"), "Tekan Kerjakan di kolom Baru."), column("Selesai", closed.filter((a) => !pic || a.pic === pic), "Belum ada yang ditutup."))
-      : mine.length ? grid([["Unit", name], ["Pekerjaan", (a) => a.message], ["PIC", (a) => a.pic], ["Sumber", (a) => a.source], ["Status", (a) => (a.status === "ack" ? "Dikerjakan" : "Baru")], ["", actions]], mine)
+        column("Dikerjakan", mine.filter((a) => a.status === "ack"), "Tekan Kerjakan di kolom Baru."))
+      : mine.length ? grid([["Unit", name], ["Pekerjaan", (a) => a.message], ["PIC", (a) => a.pic], ["Umur", (a) => age(a.created)], ["Sumber", (a) => a.source], ["Status", (a) => (a.status === "ack" ? "Dikerjakan" : "Baru")], ["", actions]], mine)
         : el("p", { class: "empty" }, "Tidak ada pekerjaan aktif."),
+    past.length > 0 && el("details", { class: "past" }, el("summary", {}, `Selesai (${past.length} terakhir)`), el("div", { class: "columns" }, past.map(card))),
   ];
 }
 
@@ -130,6 +132,8 @@ async function units(code, alerts) {
           plan.missing.length > 0 && el("p", { class: "bad" }, `Belum direncanakan: ${plan.missing.map((m) => `PS ${m.stage} di HM ${fmt(m.at_hm)}`).join(", ")}`)] : el("p", { class: "muted" }, "Unit ini tidak ada di Draft PS.")),
         panel("Oil analysis", u.oil.length ? oil(u.oil) : el("p", { class: "muted" }, "Belum ada hasil lab untuk unit ini.")),
         panel(u.costs ? `Biaya ${u.costs.year}` : "Biaya", u.costs ? bars(u.costs.months) : el("p", { class: "muted" }, "Belum ada data biaya untuk unit ini.")),
+        panel("Laporan harian", u.reports.length ? grid([["Tanggal", (r) => day(r.day)], ["Pekerjaan", (r) => r.work], ["HM", (r) => fmt(r.hm, 1), 1], ["Status", (r) => r.status], ["Pelapor", (r) => r.by]], u.reports)
+          : el("p", { class: "muted" }, "Belum ada laporan. Kirim dari halaman Hour meter.")),
         panel("Riwayat MO dan breakdown", u.orders.length || u.breakdowns.length
           ? [u.orders.length > 0 && grid([["MO", (m) => m.mo_no], ["Jenis", (m) => m.kind], ["Komponen", (m) => m.component || "-"], ["Dibuat", (m) => day(m.created)], ["Selesai", (m) => day(m.finished)]], u.orders),
             u.breakdowns.length > 0 && grid([["Breakdown", (b) => b.component || "-"], ["Mulai", (b) => day(b.started)], ["Selesai", (b) => day(b.ended)], ["Penyebab", (b) => b.cause || "-"]], u.breakdowns)]
@@ -200,7 +204,27 @@ async function meters() {
         all[all.indexOf(e.target) + 1]?.focus();
       } }), 1], ["Hasil", () => el("output")]], list));
   form.querySelectorAll("tr > :nth-child(2)").forEach((n) => n.classList.add("opt"));
-  return [top("Hour meter", `${late} dari ${list.length} unit belum di-update dalam 7 hari. Tekan Enter untuk pindah ke unit berikutnya.`), form];
+  return [top("Hour meter", `${late} dari ${list.length} unit belum di-update dalam 7 hari. Tekan Enter untuk pindah ke unit berikutnya.`), can("mekanik", "foreman", "planner") && dailyReport(), form];
+}
+
+// Laporan harian: teks berformat tetap, diperiksa dulu lalu disimpan
+function dailyReport() {
+  const out = el("div", { role: "status" });
+  const send = async (check_only) => {
+    const f = form.elements;
+    const r = await api("daily-reports", { method: "POST", json: { day: f.day.value, text: f.text.value, check_only } });
+    if (r.duplicate) return out.replaceChildren(el("p", { class: "warn" }, "Laporan ini sudah pernah diterima, jadi tidak disimpan lagi."));
+    const bad = r.lines.filter((x) => x.problem).length;
+    out.replaceChildren(el("p", {}, check_only ? `${r.saved} dari ${r.lines.length} baris bisa disimpan.` : `${r.saved} dari ${r.lines.length} baris tersimpan.`, bad > 0 && ` ${bad} baris perlu dicek.`),
+      grid([["Baris", (x) => x.text], ["Hasil", (x) => el("span", { class: x.problem ? "bad" : "good" }, x.problem || (check_only ? "Benar" : "Tersimpan"))]], r.lines));
+    if (!check_only) f.text.value = r.lines.filter((x) => !x.saved).map((x) => x.text).join("\n");
+  };
+  const form = el("form", { class: "panel report", onsubmit: act(() => send(false)) },
+    el("h3", {}, "Laporan harian"), el("p", { class: "muted" }, "Satu baris satu pekerjaan: UNIT | HM | PEKERJAAN | STATUS. Tulis - kalau HM tidak dibaca. Tekan Periksa untuk melihat hasil bacanya tanpa menyimpan."),
+    el("label", {}, "Tanggal laporan", el("input", { name: "day", type: "date", value: today(), max: today(), required: true })),
+    el("label", {}, "Isi laporan", el("textarea", { name: "text", rows: 5, required: true, maxlength: 10000, placeholder: "WL-82 | 4240 | Ganti hose lift cylinder | RFU" })),
+    el("div", { class: "row" }, el("button", { type: "button", onclick: act(async () => form.reportValidity() && send(true)) }, "Periksa"), el("button", { class: "primary" }, "Simpan laporan")), out);
+  return form;
 }
 
 // Biaya

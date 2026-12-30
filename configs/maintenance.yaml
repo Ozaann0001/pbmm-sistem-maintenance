@@ -10,6 +10,9 @@ hour_meter:
   max_age_days: 7               # sesuaikan dengan SOP
   max_hours_per_day: 24
 
+daily_report:
+  statuses: [RFU, SERVICE, BREAKDOWN]   # USULAN. RFU berarti unit siap dipakai
+
 budget:
   over_threshold: 0.10          # USULAN: 10% di atas budget kumulatif
 

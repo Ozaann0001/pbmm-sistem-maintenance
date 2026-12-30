@@ -8,7 +8,7 @@ from pbmm.maintenance.tables import HmForecast, PsPlan
 
 
 def test_hour_meter_and_views(web):
-    r = web.post("/api/hour-meters", headers=key("mekanik"), json={"unit": "WL-82", "day": str(date.today()), "hm": 4240})
+    r = web.post("/api/hour-meters", headers=key("mekanik"), json={"unit": "WL-82", "day": str(db.today()), "hm": 4240})
     assert r.json()["valid"]
     assert web.get("/api/unit-status", headers=key("spv")).json()[0]["next_ps_hm"] == 4250
     for path in ("kpi", "budget?year=2026", "ps-plan?year=2027", "units"):
@@ -37,7 +37,7 @@ def test_unit_detail(web):
 
 @pytest.mark.parametrize("hm", ["Infinity", "NaN", "1e400", "-1"])
 def test_bad_hour_meter_is_refused_and_views_keep_working(web, hm):
-    body = f'{{"unit": "WL-82", "day": "{date.today()}", "hm": {hm}}}'
+    body = f'{{"unit": "WL-82", "day": "{db.today()}", "hm": {hm}}}'
     r = web.post("/api/hour-meters", headers={**key("mekanik"), "Content-Type": "application/json"}, content=body)
     assert r.status_code == 422 and r.json()["detail"][0]["loc"][-1] == "hm"
     assert web.get("/api/unit-status", headers=key("spv")).status_code == 200

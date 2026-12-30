@@ -39,10 +39,23 @@ docker compose start web jobs
 
 Simpan backup di server lain dengan akses terbatas.
 
+## Notifikasi
+
+Alert keluar lewat satu pintu, yaitu `ALERT_WEBHOOK_URL`. Aplikasi mengirim JSON berisi `text`, `id`, `module`, dan `source`, jadi salurannya bisa diganti tanpa mengubah kode aplikasi.
+
+| Saluran | Catatan |
+|---|---|
+| Dashboard | Selalu jalan, tanpa pengaturan |
+| Chat kerja yang menerima webhook | Paling sederhana. Perlu penghubung kecil kalau format JSON-nya berbeda |
+| WhatsApp | Hanya lewat WhatsApp Business Platform resmi, dengan nomor perusahaan, template pesan, dan persetujuan IT. Jangan memakai nomor pribadi atau library tidak resmi, karena nomornya bisa diblokir dan data keluar dari kendali perusahaan |
+
+Mulai dari dashboard. Tambah saluran lain setelah jumlah alert per hari diketahui, supaya pesan tidak diabaikan.
+
 ## Troubleshooting
 
 | Gejala | Cek |
 |---|---|
+| Tanggal hari ini ditolak | `PBMM_UTC_OFFSET` di `.env`, isi 8 untuk WITA |
 | Web tidak healthy | `docker compose logs web` |
 | Semua orang ditolak masuk | `PBMM_API_KEYS`: format `name:role:key`, API key minimal 24 karakter |
 | Alert tidak terkirim | `ALERT_WEBHOOK_URL`. Alert yang gagal dikirim ulang pada jadwal berikutnya |

@@ -7,6 +7,7 @@ x-app: &app
     DATABASE_URL: postgresql+psycopg://pbmm:${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}@db/pbmm
     PBMM_API_KEYS: ${PBMM_API_KEYS:?isi PBMM_API_KEYS di .env}
     ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+    PBMM_UTC_OFFSET: ${PBMM_UTC_OFFSET:-8}
   volumes:
     - storage:/app/storage
     - ${CONFIG_DIR:-./configs}:/app/configs:ro

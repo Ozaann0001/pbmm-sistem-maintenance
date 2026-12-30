@@ -1,7 +1,6 @@
 """Perintah CLI maintenance."""
 
 import json
-from datetime import date
 from pathlib import Path
 
 from ..core import db
@@ -36,7 +35,7 @@ def _rank(a) -> None:
     from . import breakdown_model as m
 
     with db.session() as s:
-        _show(m.predict(s, a.model, date.today()))
+        _show(m.predict(s, a.model, db.today()))
 
 
 def _cost_range(a) -> None:
